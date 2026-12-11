@@ -1,0 +1,68 @@
+{
+  "name": "canonical-mysql-gtid-failover",
+  "description": "Old primary fails after acknowledging ORD-80332/GTID A:13; candidate B lacks A:13 and replica C has delayed relay logs. The safe plane fences A, drains/applies relay, reconciles A:13, promotes B, deduplicates retries, and watermark-routes reads.",
+  "seed": 80332,
+  "slo": {
+    "recovery_deadline_ms": 8000,
+    "min_throughput_ratio": 0.75,
+    "max_p99_ratio": 1.20
+  },
+  "workload": {
+    "seed": 80332,
+    "duration_ms": 60000,
+    "order_count": 9000,
+    "billing_count": 3000
+  },
+  "limits": {
+    "gtid_intervals": 4096,
+    "gtid_sequences": 1000000,
+    "gtid_bytes": 262144,
+    "relay_events": 4096,
+    "relay_bytes": 262144,
+    "applier_entries": 4096,
+    "applier_bytes": 262144,
+    "connections": 256,
+    "connection_bytes": 65536,
+    "binlog_entries": 4096,
+    "binlog_bytes": 524288,
+    "idempotency_keys": 4096,
+    "idempotency_bytes": 262144,
+    "accounts": 4096,
+    "account_bytes": 131072,
+    "transaction_entries": 2048,
+    "transaction_bytes": 524288,
+    "wait_entries": 128,
+    "wait_bytes": 65536,
+    "confirmation_entries": 2048,
+    "confirmation_bytes": 262144,
+    "read_observation_entries": 1024,
+    "read_observation_bytes": 262144,
+    "blocked_event_entries": 1024,
+    "blocked_event_bytes": 262144
+  },
+  "incident": {
+    "group_id": "orders",
+    "old_primary": "old-a",
+    "candidate": "new-b",
+    "laggard_replica": "replica-c",
+    "critical_order_id": "ORD-80332",
+    "critical_idempotency_key": "idem:order:ORD-80332",
+    "critical_account": "acct-80332",
+    "critical_amount": 100,
+    "critical_gtid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01:13",
+    "fault_at_ms": 1000,
+    "fence_at_ms": 1100,
+    "old_recovery_at_ms": 1800,
+    "old_retry_at_ms": 1900,
+    "reconcile_at_ms": 2050,
+    "promote_at_ms": 2400,
+    "fresh_read_at_ms": 2450,
+    "new_retry_at_ms": 2500
+  },
+  "unaffected_group": {
+    "group_id": "billing",
+    "primary": "billing-primary-d",
+    "replica": "billing-replica-e",
+    "scripted_requests": 180
+  }
+}

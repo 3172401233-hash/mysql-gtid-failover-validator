@@ -1,0 +1,22 @@
+{
+  "name": "bounded-gtid-state-pressure",
+  "description": "Tiny hard caps force overflow in GTID sets, relay logs, applier state, waiting transactions, transactions, and connections. Every overflow is counted and converted to backpressure/rejection instead of unbounded growth.",
+  "expected_rejection_resources": [
+    "gtid_set",
+    "relay_log",
+    "relay_log_bytes",
+    "applier_state",
+    "waiting_transactions",
+    "transactions",
+    "connections"
+  ],
+  "caps": {
+    "gtid_set": {"max_intervals": 2, "max_sequences": 10000, "max_bytes": 8192},
+    "relay_log": {"max_depth": 3, "max_bytes": 4096},
+    "relay_log_bytes": {"max_depth": 100, "max_bytes": 256},
+    "applier_state": {"max_entries": 3, "max_bytes": 4096},
+    "waiting_transactions": {"max_entries": 2, "max_bytes": 4096},
+    "transactions": {"max_entries": 3, "max_bytes": 4096},
+    "connections": {"max_entries": 4, "max_bytes": 4096}
+  }
+}
